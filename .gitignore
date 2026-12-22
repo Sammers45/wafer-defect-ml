@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+data/raw/
+data/processed/
+mlruns/
+mlflow.db*
+logs/
+models/
+*.pkl
+.env

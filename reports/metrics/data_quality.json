@@ -1,0 +1,39 @@
+{
+  "wafers_total": 811457,
+  "wafers_labeled": 172950,
+  "wafers_unlabeled": 638507,
+  "lots_total": 46293,
+  "lots_labeled": 10762,
+  "class_counts": {
+    "Center": 4294,
+    "Donut": 555,
+    "Edge-Loc": 5189,
+    "Edge-Ring": 9680,
+    "Loc": 3593,
+    "Near-full": 149,
+    "Random": 866,
+    "Scratch": 1193,
+    "none": 147431
+  },
+  "empty_maps": 0,
+  "tiny_maps": 67,
+  "tiny_maps_labeled": 4,
+  "maps_with_values_outside_0_1_2": 0,
+  "distinct_map_sizes": 632,
+  "die_count_disagrees_with_dieSize": 0,
+  "duplicate_lot_and_wafer_index": 0,
+  "duplicate_maps_all": 114858,
+  "duplicate_maps_labeled": 3252,
+  "duplicate_maps_labeled_conflicting_labels": 28,
+  "duplicate_maps_labeled_across_lots": 6474,
+  "lots_with_mixed_sizes": 126,
+  "wafers_in_mixed_size_lots": 2790,
+  "lots_not_25_wafers": 24531,
+  "wafers_in_lots_not_25": 267407,
+  "wafer_index_outside_1_25": 0,
+  "orig_split_counts": {
+    "(blank)": 638507,
+    "Test": 118595,
+    "Training": 54355
+  }
+}

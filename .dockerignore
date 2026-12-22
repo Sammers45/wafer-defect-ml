@@ -1,0 +1,9 @@
+.git
+.venv
+data
+mlruns
+models
+logs
+notebooks
+tests
+**/__pycache__

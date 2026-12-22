@@ -1,0 +1,50 @@
+{
+  "counts": {
+    "train": {
+      "Center": 2998,
+      "Donut": 364,
+      "Edge-Loc": 3604,
+      "Edge-Ring": 6769,
+      "Loc": 2510,
+      "Near-full": 104,
+      "Random": 595,
+      "Scratch": 826,
+      "none": 100637,
+      "total": 118407
+    },
+    "val": {
+      "Center": 644,
+      "Donut": 80,
+      "Edge-Loc": 773,
+      "Edge-Ring": 1451,
+      "Loc": 534,
+      "Near-full": 19,
+      "Random": 128,
+      "Scratch": 178,
+      "none": 22811,
+      "total": 26618
+    },
+    "test": {
+      "Center": 644,
+      "Donut": 111,
+      "Edge-Loc": 774,
+      "Edge-Ring": 1452,
+      "Loc": 528,
+      "Near-full": 18,
+      "Random": 129,
+      "Scratch": 178,
+      "none": 20821,
+      "total": 24655
+    }
+  },
+  "lots": {
+    "test": 1600,
+    "train": 7543,
+    "val": 1619
+  },
+  "families": 8906,
+  "largest_family_lots": 619,
+  "lots_in_multi_lot_families": 2131,
+  "wafers_used": 169680,
+  "wafers_dropped": 3270
+}

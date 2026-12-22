@@ -1,0 +1,74 @@
+{
+  "lots": 46293,
+  "wafers": 811457,
+  "lots_flagged_ewma": 2493,
+  "lots_flagged_forest": 3948,
+  "lots_flagged_both": 1785,
+  "lots_flagged_either": 4656,
+  "wafers_flagged_forest": 40573,
+  "lot_fail_rate_mean": 0.10773778926986982,
+  "lot_fail_rate_sd": 0.1298783971090575,
+  "lot_fail_rate_lag1_autocorrelation": 0.3908536695943137,
+  "moving_range_sigma": 0.0710380626984492,
+  "lots_flagged_ewma_if_moving_range_sigma": 7001,
+  "well_labeled_lots": 5873,
+  "precision_all_labeled": {
+    "ewma_lots": {
+      "labeled_wafers": 172950,
+      "flagged_labeled": 2435,
+      "flagged_with_defect": 1681,
+      "precision": 0.6903490759753593,
+      "base_rate": 0.14755131540907776,
+      "lift": 4.678704991964356,
+      "recall_of_defects": 0.06587248716642502
+    },
+    "forest_lots": {
+      "labeled_wafers": 172950,
+      "flagged_labeled": 8310,
+      "flagged_with_defect": 7663,
+      "precision": 0.9221419975932611,
+      "base_rate": 0.14755131540907776,
+      "lift": 6.2496358981055105,
+      "recall_of_defects": 0.30028606136604097
+    },
+    "forest_wafers": {
+      "labeled_wafers": 172950,
+      "flagged_labeled": 8861,
+      "flagged_with_defect": 8611,
+      "precision": 0.9717864800812549,
+      "base_rate": 0.14755131540907776,
+      "lift": 6.586091607431837,
+      "recall_of_defects": 0.3374348524628708
+    }
+  },
+  "precision_well_labeled_lots": {
+    "ewma_lots": {
+      "labeled_wafers": 139736,
+      "flagged_labeled": 1250,
+      "flagged_with_defect": 625,
+      "precision": 0.5,
+      "base_rate": 0.10997881719814508,
+      "lift": 4.546330036439354,
+      "recall_of_defects": 0.04066892243623113
+    },
+    "forest_lots": {
+      "labeled_wafers": 139736,
+      "flagged_labeled": 4427,
+      "flagged_with_defect": 3912,
+      "precision": 0.883668398463971,
+      "base_rate": 0.10997881719814508,
+      "lift": 8.034896364378023,
+      "recall_of_defects": 0.2545549193128579
+    },
+    "forest_wafers": {
+      "labeled_wafers": 139736,
+      "flagged_labeled": 4614,
+      "flagged_with_defect": 4450,
+      "precision": 0.964456003467707,
+      "base_rate": 0.10997881719814508,
+      "lift": 8.769470594778989,
+      "recall_of_defects": 0.28956272774596564
+    }
+  },
+  "run_id": "2e2d32c16c204df3b4e9a52d1c1ca83b"
+}

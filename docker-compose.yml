@@ -1,0 +1,23 @@
+services:
+  api:
+    build: .
+    image: wafer-defect-ml
+    ports: ["8000:8000"]
+    volumes:
+      - ./models:/srv/models:ro
+      - ./logs:/srv/logs
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://localhost:8000/health')"]
+      interval: 30s
+      timeout: 5s
+      start_period: 30s
+
+  app:
+    image: wafer-defect-ml
+    depends_on: [api]
+    command: streamlit run app/streamlit_app.py --server.address 0.0.0.0 --server.port 8501
+    ports: ["8501:8501"]
+    volumes:
+      - ./models:/srv/models:ro
+      - ./data/processed:/srv/data/processed:ro
+      - ./reports/metrics:/srv/reports/metrics:ro
