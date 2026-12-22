@@ -1,9 +1,0 @@
-pyproject.toml
-src/wafer/__init__.py
-src/wafer/config.py
-src/wafer/data.py
-src/wafer.egg-info/PKG-INFO
-src/wafer.egg-info/SOURCES.txt
-src/wafer.egg-info/dependency_links.txt
-src/wafer.egg-info/top_level.txt
-tests/test_data.py

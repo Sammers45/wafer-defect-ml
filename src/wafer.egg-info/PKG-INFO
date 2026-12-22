@@ -1,5 +1,0 @@
-Metadata-Version: 2.4
-Name: wafer
-Version: 0.1.0
-Summary: Wafer-map defect recognition and yield excursion monitoring on WM-811K
-Requires-Python: >=3.11
