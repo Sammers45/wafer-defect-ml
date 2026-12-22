@@ -113,7 +113,10 @@ def run(model):
             "wafers": len(h),
             "none_share_of_labels": float((h["y"] == C.NONE_ID).mean()),
             "macro_f1": float(s["macro_f1"]),
-            "recall": dict(zip(C.CLASSES, s["recall"].tolist(), strict=True)),
+            "recall": {  # None where a class has no labelled wafers in this window
+                c: float(r) if np.isfinite(r) else None
+                for c, r in zip(C.CLASSES, s["recall"], strict=True)
+            },
         }
     mix = {
         name: {

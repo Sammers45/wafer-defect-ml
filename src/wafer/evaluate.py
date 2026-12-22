@@ -76,7 +76,7 @@ def test_probabilities(model, family, df, idx):
 
 
 def grad_cam_figure(model, df, idx, y, proba, path, seed=C.SEED):
-    """For every class: one correct and one wrong test wafer, map beside heat map."""
+    """For every class: two correct and two wrong test wafers, each map beside its heat map."""
     import matplotlib
 
     matplotlib.use("Agg")
@@ -90,15 +90,19 @@ def grad_cam_figure(model, df, idx, y, proba, path, seed=C.SEED):
     pred = proba.argmax(1)
     rng = np.random.default_rng(seed)
     dies = ListedColormap(["#ffffff", "#cfd8dc", "#b3261e"])
-    fig, axes = plt.subplots(len(C.CLASSES), 4, figsize=(9, 2.25 * len(C.CLASSES)))
+    fig, axes = plt.subplots(len(C.CLASSES), 8, figsize=(17, 2.25 * len(C.CLASSES)))
     for ax in axes.flat:
         ax.axis("off")
     for k, name in enumerate(C.CLASSES):
-        for col, pool in ((0, (y == k) & (pred == k)), (2, (y == k) & (pred != k))):
-            if not pool.any():
-                axes[k, col].set_title(f"{name}: none in test", fontsize=8)
-                continue
-            j = rng.choice(np.flatnonzero(pool))
+        groups = (("correct", 0, (y == k) & (pred == k)), ("wrong", 4, (y == k) & (pred != k)))
+        picks = []
+        for kind, start, pool in groups:
+            found = np.flatnonzero(pool)
+            chosen = rng.choice(found, min(2, len(found)), replace=False)
+            picks += [(start + 2 * i, j) for i, j in enumerate(chosen)]
+            if not len(found):
+                axes[k, start].set_title(f"{name}: no {kind} wafers", fontsize=8)
+        for col, j in picks:
             m = data.get_map(flat, df.iloc[idx[j]])
             x = models.to_input(m, model.input_size)
             cam = models.grad_cam(model, x)
@@ -110,7 +114,7 @@ def grad_cam_figure(model, df, idx, y, proba, path, seed=C.SEED):
             axes[k, col + 1].imshow(shown, cmap="Greys", vmin=0, vmax=3)
             axes[k, col + 1].imshow(cam, cmap="inferno", alpha=0.6, vmin=0, vmax=1)
             axes[k, col + 1].set_title("Grad-CAM", fontsize=8)
-    fig.suptitle("Left pair: correct. Right pair: wrong.", fontsize=10)
+    fig.suptitle("Left half: correct predictions. Right half: wrong predictions.", fontsize=10)
     fig.tight_layout(rect=(0, 0, 1, 0.99))
     fig.savefig(path, dpi=110)
     plt.close(fig)
@@ -353,7 +357,7 @@ validation was scored one time ({t["scored_at"]}). Intervals resample whole lots
 
 ## Grad-CAM
 
-One randomly drawn correct and one randomly drawn wrong wafer per class.
+Up to two randomly drawn correct and two randomly drawn wrong wafers per class.
 
 ![Grad-CAM](figures/gradcam.png)
 """
