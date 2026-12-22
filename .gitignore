@@ -13,3 +13,4 @@ models/
 *.pkl
 .env
 *.egg-info/
+.claude/

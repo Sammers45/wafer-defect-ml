@@ -1,0 +1,28 @@
+{
+  "name": "wafer-defect-classifier",
+  "alias": "champion",
+  "version": "1",
+  "run_id": "aa4f5482108e4ee2ac440899429ed8c2",
+  "family": "resnet18",
+  "imbalance": "focal",
+  "input_size": 224,
+  "classes": [
+    "Center",
+    "Donut",
+    "Edge-Loc",
+    "Edge-Ring",
+    "Loc",
+    "Near-full",
+    "Random",
+    "Scratch",
+    "none"
+  ],
+  "test": {
+    "macro_f1": 0.9155602944164225,
+    "macro_f1_ci": [
+      0.900425484689642,
+      0.9272705153155454
+    ],
+    "test_run_id": "1b5b952b4fac4ccf8f094e2cd811c8e8"
+  }
+}

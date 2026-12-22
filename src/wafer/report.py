@@ -266,10 +266,47 @@ triggered when any PSI is above {d["threshold_psi"]}. Latest report: run `{d["ru
     (C.REPORTS / "model_card.md").write_text(text, encoding="utf-8")
 
 
+def findings():
+    """The points a reader should take from the tables, with numbers filled in."""
+    t, ab, d = read("test.json"), read("ablation.json"), read("drift.json")
+    fam, models = t["champion_family"], t["models"]
+    champ = models[fam]
+    lines = [
+        f"- The champion is {NAMES[fam]} with {METHODS[champ['imbalance']].lower()}. "
+        f"On the same test lots it beats "
+        + " and ".join(
+            f"{NAMES[f]} by {interval(ci)} macro-F1 (95% CI)"
+            for f, ci in t["champion_minus"].items()
+        )
+        + ".",
+        f"- The small CNN ({models['small_cnn']['macro_f1']:.3f}) and XGBoost "
+        f"({models['xgboost']['macro_f1']:.3f}) score about the same on test, although the CNN "
+        "led on validation.",
+    ]
+    small = {r["imbalance"]: r for r in ab if r["family"] == "small_cnn"}
+    base, best = small["none"], max(small.values(), key=lambda r: r["rare_recall"])
+    lines.append(
+        f"- For the small CNN, {METHODS[best['imbalance']].lower()} finds the most rare defects: "
+        f"validation rare-class recall goes from {base['rare_recall']:.3f} to "
+        f"{best['rare_recall']:.3f}. It costs precision, and macro-F1 drops from "
+        f"{base['macro_f1']:.3f} to {best['macro_f1']:.3f}. If a missed defect is worse than a "
+        "false alarm, it may be the better choice."
+    )
+    q = d["held_out_quality"]
+    late = (
+        f"macro-F1 is {q['reference']['macro_f1']:.3f} on the first 80% of lots and "
+        f"{q['new']['macro_f1']:.3f} on the last 20%"
+    )
+    return "\n".join(lines), late
+
+
 def fill_readme():
     path = C.ROOT / "README.md"
     text = path.read_text(encoding="utf-8")
+    points, late = findings()
     blocks = {
+        "findings": points,
+        "late-lots": f"On held-out labelled wafers, the champion's {late}.",
         "results": scored_table(),
         "per-class": class_table(read("test.json")["champion_family"]),
         "ablation": ablation_table(),

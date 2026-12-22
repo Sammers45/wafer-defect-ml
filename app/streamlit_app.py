@@ -130,7 +130,7 @@ def page_classify():
 
     left, mid, right = st.columns(3)
     left.subheader("Wafer map")
-    left.image(enlarge(DIE_COLORS[m]), width="stretch")
+    left.image(enlarge(DIE_COLORS[data.resize_nearest(m, C.LARGE_SIZE)]), width="stretch")
     left.caption("Red dies failed, grey dies passed.")
     mid.subheader("What the model looked at")
     cam = models.grad_cam(model, x)
@@ -170,7 +170,7 @@ def page_yield():
 
     last = int(lots["lot_index"].max())
     a, b = st.columns([3, 1])
-    lo, hi = a.slider("Lot index range", 1, last, (max(1, last - 1500), last))
+    lo, hi = a.slider("Lot index range", 1, last, (1, last))
     method = b.selectbox("Mark lots flagged by", ["EWMA", "Isolation Forest"])
     flag = {"EWMA": "ewma_flag", "Isolation Forest": "forest_flag"}[method]
     view = lots[lots["lot_index"].between(lo, hi)].copy()
@@ -247,7 +247,7 @@ def page_health():
     lo, hi = m["macro_f1_ci"]
     c = st.columns(4)
     c[0].metric("Test macro-F1", f"{m['macro_f1']:.3f}")
-    c[1].metric("95% interval", f"{lo:.3f} to {hi:.3f}")
+    c[1].metric("95% interval", f"{lo:.2f} to {hi:.2f}")
     c[2].metric("Rare-class recall", f"{m['rare_recall']:.3f}")
     c[3].metric("Test wafers", f"{t['test_wafers']:,}")
     rec = pd.DataFrame(
@@ -296,7 +296,7 @@ def page_health():
         ]
     )
     cell = alt.Chart(long).encode(
-        x=alt.X("Predicted:N", sort=C.CLASSES, axis=alt.Axis(labelAngle=-45)),
+        x=alt.X("Predicted:N", sort=C.CLASSES, axis=alt.Axis(labelAngle=-45, labelOverlap=False)),
         y=alt.Y("Labelled:N", sort=C.CLASSES),
         tooltip=["Labelled", "Predicted", "Wafers", alt.Tooltip("Share:Q", format=".1%")],
     )
@@ -360,7 +360,9 @@ def page_health():
 st.navigation(
     [
         st.Page(page_classify, title="Classify a wafer", icon=":material/search:", default=True),
-        st.Page(page_yield, title="Yield monitor", icon=":material/show_chart:"),
-        st.Page(page_health, title="Model health", icon=":material/monitor_heart:"),
+        st.Page(page_yield, title="Yield monitor", url_path="yield", icon=":material/show_chart:"),
+        st.Page(
+            page_health, title="Model health", url_path="health", icon=":material/monitor_heart:"
+        ),
     ]
 ).run()

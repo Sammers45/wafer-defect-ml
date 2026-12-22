@@ -1,0 +1,94 @@
+{
+  "reference_lots": 37035,
+  "new_lots": 9258,
+  "reference_wafers": 608368,
+  "new_wafers": 203089,
+  "wafers_predicted_per_window": 20000,
+  "mean_fail_rate": {
+    "reference": 0.0917377558647419,
+    "new": 0.11245651293476656
+  },
+  "median_dies": {
+    "reference": 1204.0,
+    "new": 736.0
+  },
+  "threshold_psi": 0.2,
+  "scores": {
+    "fail_rate_psi": 0.5278513784828339,
+    "fail_rate_ks": 0.28521191502215015,
+    "wafer_size_psi": 2.4660186269577884,
+    "wafer_size_ks": 0.4222790973579672,
+    "predicted_class_psi": 0.04949985777209907
+  },
+  "no_drift_99th_percentile": {
+    "fail_rate_psi": 0.00176106694203497,
+    "wafer_size_psi": 0.003684816850875616,
+    "predicted_class_psi": 0.0027609761739601684
+  },
+  "signals_over_threshold": [
+    "fail_rate_psi",
+    "wafer_size_psi"
+  ],
+  "retrain": true,
+  "predicted_mix": {
+    "reference": {
+      "Center": 0.0232,
+      "Donut": 0.00125,
+      "Edge-Loc": 0.02945,
+      "Edge-Ring": 0.02035,
+      "Loc": 0.0412,
+      "Near-full": 0.0037,
+      "Random": 0.01535,
+      "Scratch": 0.00445,
+      "none": 0.86105
+    },
+    "new": {
+      "Center": 0.018,
+      "Donut": 0.00155,
+      "Edge-Loc": 0.0369,
+      "Edge-Ring": 0.00885,
+      "Loc": 0.0143,
+      "Near-full": 0.00105,
+      "Random": 0.00945,
+      "Scratch": 0.00405,
+      "none": 0.90585
+    }
+  },
+  "held_out_quality": {
+    "reference": {
+      "wafers": 6244,
+      "none_share_of_labels": 0.2319026265214606,
+      "macro_f1": 0.9738462061980664,
+      "recall": {
+        "Center": 0.9940476190476191,
+        "Donut": 0.9528301886792453,
+        "Edge-Loc": 0.9654631083202512,
+        "Edge-Ring": 0.9972451790633609,
+        "Loc": 0.9348958333333334,
+        "Near-full": 1.0,
+        "Random": 0.986013986013986,
+        "Scratch": 0.9632352941176471,
+        "none": 0.9827348066298343
+      }
+    },
+    "new": {
+      "wafers": 45029,
+      "none_share_of_labels": 0.9368184947478292,
+      "macro_f1": 0.8546366136982747,
+      "recall": {
+        "Center": 0.8705357142857143,
+        "Donut": 0.8588235294117647,
+        "Edge-Loc": 0.8208791208791208,
+        "Edge-Ring": 0.8756906077348067,
+        "Loc": 0.6932153392330384,
+        "Near-full": 0.9642857142857143,
+        "Random": 0.8508771929824561,
+        "Scratch": 0.7,
+        "none": 0.9927697705291105
+      }
+    }
+  },
+  "model_version": "1",
+  "model_run_id": "aa4f5482108e4ee2ac440899429ed8c2",
+  "run_id": "ff2adf3db55149ea9ae4fdb667ccb52b"
+}
