@@ -7,7 +7,9 @@ RUN apt-get update && apt-get install -y --no-install-recommends libgomp1 \
 
 WORKDIR /srv
 COPY requirements.txt .
-RUN pip install --no-cache-dir torch==2.14.1 torchvision==0.29.1 \
+# The image runs on CPU, so swap in xgboost's CPU build: it saves about 460 MB of GPU libraries.
+RUN sed -i 's/^xgboost==/xgboost-cpu==/' requirements.txt \
+    && pip install --no-cache-dir torch==2.14.1 torchvision==0.29.1 \
         --index-url https://download.pytorch.org/whl/cpu \
     && pip install --no-cache-dir -r requirements.txt
 

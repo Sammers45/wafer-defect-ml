@@ -14,6 +14,7 @@ services:
 
   app:
     image: wafer-defect-ml
+    pull_policy: never  # built by the api service, not on a registry
     depends_on: [api]
     command: streamlit run app/streamlit_app.py --server.address 0.0.0.0 --server.port 8501
     ports: ["8501:8501"]
