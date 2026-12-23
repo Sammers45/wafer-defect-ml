@@ -170,7 +170,8 @@ curl -X POST localhost:8000/predict -H "Content-Type: application/json" \
 ```
 
 The response has the predicted class, all probabilities and the model version. Each prediction
-is appended to `logs/predictions.jsonl`.
+is appended to `logs/predictions.jsonl`. Under Docker that file is in a named volume; read it with
+`docker compose exec api cat logs/predictions.jsonl`.
 
 Experiments are tracked in `mlruns/mlflow.db`. To browse them:
 `mlflow ui --backend-store-uri sqlite:///mlruns/mlflow.db`.

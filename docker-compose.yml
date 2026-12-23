@@ -5,12 +5,12 @@ services:
     ports: ["8000:8000"]
     volumes:
       - ./models:/srv/models:ro
-      - ./logs:/srv/logs
+      - logs:/srv/logs  # a named volume, so the container's non-root user can write to it
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://localhost:8000/health')"]
-      interval: 30s
+      interval: 10s
       timeout: 5s
-      start_period: 30s
+      start_period: 60s
 
   app:
     image: wafer-defect-ml
@@ -21,3 +21,11 @@ services:
       - ./models:/srv/models:ro
       - ./data/processed:/srv/data/processed:ro
       - ./reports/metrics:/srv/reports/metrics:ro
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://localhost:8501/_stcore/health')"]
+      interval: 10s
+      timeout: 5s
+      start_period: 60s
+
+volumes:
+  logs:

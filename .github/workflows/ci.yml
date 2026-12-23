@@ -31,10 +31,33 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - name: Build image
-        run: docker build -t wafer-defect-ml .
-      - name: API starts without a model and says so
+      - name: Compose builds and starts the API and the app
         run: |
-          docker run -d --name api -p 8000:8000 wafer-defect-ml
-          for i in $(seq 30); do curl -sf localhost:8000/health && break; sleep 2; done
+          mkdir -p models/champion data/processed
+          docker compose up --build --detach --wait --wait-timeout 180
           curl -sf localhost:8000/health | grep "no model"
+          curl -sf localhost:8501/_stcore/health
+      - name: Both services work with a model mounted
+        # An untrained network: this tests the containers, not the predictions.
+        run: |
+          docker run --rm -i --user "$(id -u)" -v "$PWD/models:/srv/models" wafer-defect-ml python - <<'EOF'
+          import json, torch
+          from wafer import config as C, models
+          torch.save({"model": "small_cnn", "state": models.SmallCNN().state_dict()}, C.CHAMPION_DIR / "model.pt")
+          (C.CHAMPION_DIR / "meta.json").write_text(json.dumps({"version": "ci", "run_id": "ci"}))
+          EOF
+          docker compose restart
+          docker compose up --detach --wait --wait-timeout 180
+          curl -sf localhost:8000/health | grep '"model_version":"ci"'
+          curl -sf --json '{"wafer_map": [[0,1,1,0],[1,2,2,1],[1,2,1,1],[0,1,1,0]]}' localhost:8000/predict | tee prediction.json
+          id=$(jq -re .prediction_id prediction.json)
+          docker compose exec -T api grep "$id" logs/predictions.jsonl
+          docker compose exec -T app python - <<'EOF'
+          from streamlit.testing.v1 import AppTest
+          at = AppTest.from_file("/srv/app/streamlit_app.py", default_timeout=60).run()
+          assert not at.exception, at.exception
+          assert not at.error, at.error
+          EOF
+      - name: Container logs
+        if: failure()
+        run: docker compose logs
